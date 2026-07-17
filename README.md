@@ -80,6 +80,7 @@ Copy-Item .env.example .env
 DEEPSEEK_API_KEY=your_api_key
 DEEPSEEK_MODEL=deepseek-v4-flash
 DEEPSEEK_BASE_URL=https://api.deepseek.com
+TINY_START_SESSION_SECRET=replace-with-at-least-32-random-characters
 ```
 
 `.env` 已被 Git 忽略，请勿提交真实 Key。
@@ -131,6 +132,20 @@ GitHub Actions 会在推送和 Pull Request 时自动执行安装、测试与构
 
 ## 部署说明
 
+线上版本：[tiny-start-three.vercel.app](https://tiny-start-three.vercel.app)
+
+### Vercel
+
+项目包含 `vercel.json` 和 `api/` Serverless Functions，可直接连接 GitHub 或使用 Vercel CLI 部署：
+
+```powershell
+npx vercel --prod
+```
+
+生产环境必须配置一个至少 32 位的随机 `TINY_START_SESSION_SECRET`。用户在页面输入的 DeepSeek Key 会被加密后保存为 HttpOnly Cookie，不会写入仓库或浏览器本地存储。
+
+### 常驻 Node.js 服务
+
 ```powershell
 pnpm build
 pnpm start
@@ -146,12 +161,13 @@ HOST=0.0.0.0
 DEEPSEEK_API_KEY=
 DEEPSEEK_MODEL=deepseek-v4-flash
 DEEPSEEK_BASE_URL=https://api.deepseek.com
+TINY_START_SESSION_SECRET=replace-with-at-least-32-random-characters
 ```
 
 ## 当前边界
 
 - 不提供账户、云同步或长期任务历史。
-- DeepSeek Key 使用服务端内存保存，服务重启后会失效。
+- 本地 Node 服务使用内存会话；Vercel 版本使用 12 小时加密 HttpOnly Cookie。
 - AI 拆解质量取决于输入清晰度和所配置模型。
 - 调用 DeepSeek API 可能产生由服务提供方收取的费用。
 
