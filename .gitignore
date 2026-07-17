@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+
+.env
+.env.*
+!.env.example
+
+*.log
+*.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+tmp/
+qa/

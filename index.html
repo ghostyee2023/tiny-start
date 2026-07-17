@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="开个头 Tiny Start：输入一件拖着没做的事，拆成清楚的行动清单，完成一项就算成功。"
+    />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>开个头 · Tiny Start</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="开个头 Tiny Start 首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-copy">
+            <strong>开个头</strong>
+            <small>Tiny Start</small>
+          </span>
+        </a>
+        <button class="provider-button" id="settingsButton" type="button">
+          <span class="provider-dot" id="providerDot" aria-hidden="true"></span>
+          <span id="providerLabel">配置 DeepSeek</span>
+        </button>
+      </header>
+
+      <main id="mainContent">
+        <section class="start-view" id="startView" aria-labelledby="pageTitle">
+          <div class="start-copy">
+            <div class="hero-doodles" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <h1 id="pageTitle">想推进什么？</h1>
+          </div>
+
+          <form class="task-form" id="taskForm" novalidate aria-busy="false">
+            <label class="sr-only" for="taskInput">输入想推进的事情</label>
+            <textarea
+              id="taskInput"
+              name="task"
+              rows="4"
+              maxlength="120"
+              placeholder="例如：把客户方案第一版写出来"
+              autofocus
+            ></textarea>
+            <div class="form-footer">
+              <p class="form-error" id="formError" role="alert" aria-live="assertive"></p>
+              <button class="primary-button" id="submitButton" type="submit">
+                <span id="submitLabel">拆成小步骤</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="breakdown-loader" id="breakdownLoader" hidden aria-live="polite">
+              <span class="sr-only">AI 正在拆解任务</span>
+              <i></i><i></i><i></i>
+            </div>
+          </form>
+        </section>
+
+        <section class="result-view" id="resultView" hidden aria-labelledby="resultTitle">
+          <header class="result-header">
+            <div>
+              <h1 id="resultTitle"></h1>
+            </div>
+            <button class="text-button" id="newTaskButton" type="button">换一件事</button>
+          </header>
+
+          <div class="progress-line" aria-live="polite">
+            <span id="progressText">0 / 5</span>
+            <span class="progress-track" aria-hidden="true"><span id="progressFill"></span></span>
+            <span class="source-badge" id="sourceBadge"></span>
+          </div>
+
+          <div class="sequence-note" id="sequenceNote">
+            <span class="sequence-mark" id="sequenceMark" aria-hidden="true"></span>
+            <div>
+              <strong id="sequenceLabel"></strong>
+              <small id="sequenceDescription"></small>
+            </div>
+          </div>
+
+          <div class="checklist" id="checklist" aria-label="行动清单"></div>
+
+          <details class="analysis-section">
+            <summary>
+              <span>任务判断</span>
+              <strong id="analysisSummary"></strong>
+            </summary>
+            <div class="analysis-content">
+              <div class="evaluation-grid" id="evaluationGrid"></div>
+              <div class="item-analysis">
+                <h2>为什么这样拆</h2>
+                <ol id="analysisList"></ol>
+              </div>
+            </div>
+          </details>
+
+          <section class="review-section" id="reviewSection" hidden aria-labelledby="reviewTitle">
+            <h2 id="reviewTitle">本次复盘</h2>
+            <div class="review-card" id="reviewCard"></div>
+          </section>
+        </section>
+      </main>
+
+      <div class="progress-toast" id="progressToast" hidden role="status" aria-live="polite">
+        <strong id="progressToastTitle"></strong>
+        <span id="progressToastMessage"></span>
+      </div>
+
+      <dialog class="celebration-dialog" id="celebrationDialog" aria-labelledby="celebrationTitle">
+        <div class="confetti" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <button class="dialog-close" id="dialogCloseButton" type="button" aria-label="关闭庆祝弹窗">×</button>
+        <div class="success-mark" id="successMark" aria-hidden="true"><span></span></div>
+        <p class="celebration-kicker" id="celebrationProgress">完成 1 项</p>
+        <h2 id="celebrationTitle">开头了。</h2>
+        <p class="celebration-action" id="celebrationAction"></p>
+        <p class="celebration-analysis" id="celebrationAnalysis"></p>
+        <div class="unlock-reveal" id="unlockReveal" hidden>
+          <span>新任务解锁</span>
+          <strong id="unlockedTaskTitle"></strong>
+        </div>
+        <div class="completion-summary" id="completionSummary" hidden>
+          <section>
+            <h3>这一轮做了</h3>
+            <ul class="done-summary-list" id="completedSummaryList"></ul>
+          </section>
+          <section>
+            <h3>再进一步</h3>
+            <ul class="next-summary-list" id="nextStepsList"></ul>
+          </section>
+        </div>
+        <div class="dialog-actions">
+          <button class="primary-button" id="continueButton" type="button">继续下一项</button>
+          <button class="text-button" id="finishButton" type="button">今天就到这</button>
+        </div>
+      </dialog>
+
+      <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+        <button class="dialog-close" id="settingsCloseButton" type="button" aria-label="关闭 DeepSeek 配置">×</button>
+        <div class="settings-heading">
+          <p>AI 设置</p>
+          <h2 id="settingsTitle">连接 DeepSeek</h2>
+          <span>Key 只保存在当前服务会话，不写入浏览器或文件。</span>
+        </div>
+
+        <form id="settingsForm" novalidate>
+          <label for="deepseekKey">API Key</label>
+          <div class="key-field">
+            <input
+              id="deepseekKey"
+              name="apiKey"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="sk-..."
+            />
+            <button id="toggleKeyButton" type="button" aria-label="显示 API Key">显示</button>
+          </div>
+          <p class="settings-status" id="settingsStatus" role="status" aria-live="polite"></p>
+          <div class="settings-model">
+            <span>模型</span>
+            <strong>deepseek-v4-flash</strong>
+          </div>
+          <div class="settings-actions">
+            <button class="primary-button" id="saveKeyButton" type="submit">验证并保存</button>
+            <button class="text-button" id="localFallbackButton" type="button" hidden>先用本地规则</button>
+            <button class="text-button danger-text" id="removeKeyButton" type="button" hidden>移除配置</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
